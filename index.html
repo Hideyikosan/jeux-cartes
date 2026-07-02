@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip 7 &amp; Skyjo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="screen-menu" class="screen">
+    <h1>Salon de jeux</h1>
+    <p class="subtitle">Flip 7 &amp; Skyjo</p>
+
+    <div class="menu-row">
+      <input id="pseudo" maxlength="14" placeholder="Votre pseudo" autocomplete="nickname">
+      <div class="seg" id="mode-select">
+        <button data-m="solo" class="on">Solo</button><button data-m="online">En ligne</button>
+      </div>
+    </div>
+
+    <div class="menu-cards">
+      <button class="menu-card" data-game="flip7">
+        <span class="menu-card-title">Flip 7</span>
+        <span class="menu-card-desc">Piochez des cartes sans jamais tirer de doublon. 7&nbsp;cartes uniques&nbsp;= bonus de 15&nbsp;points. Premier à 200&nbsp;points.</span>
+      </button>
+      <button class="menu-card" data-game="skyjo">
+        <span class="menu-card-title">Skyjo</span>
+        <span class="menu-card-desc">Minimisez vos points en échangeant les cartes de votre grille. La partie s'arrête quand un joueur atteint 100&nbsp;points.</span>
+      </button>
+    </div>
+
+    <div class="menu-opts" id="solo-opts">
+      <label>Adversaires</label>
+      <div class="seg" id="opp-select">
+        <button data-n="1">1</button><button data-n="2" class="on">2</button><button data-n="3">3</button>
+      </div>
+    </div>
+
+    <div class="menu-opts hidden" id="online-opts">
+      <span class="muted">Choisissez un jeu pour créer une partie, ou rejoignez :</span>
+      <input id="join-code" maxlength="4" placeholder="CODE">
+      <button class="btn" id="join-btn">Rejoindre</button>
+    </div>
+    <p id="net-warn" class="muted hidden">Mode en ligne indisponible : vérifiez votre connexion internet.</p>
+
+    <div id="leaderboard" class="board"></div>
+  </div>
+
+  <div id="screen-lobby" class="screen hidden"></div>
+  <div id="screen-flip7" class="screen hidden"></div>
+  <div id="screen-skyjo" class="screen hidden"></div>
+
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="net.js"></script>
+  <script src="flip7.js"></script>
+  <script src="skyjo.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
